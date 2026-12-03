@@ -1,0 +1,96 @@
+{
+  "metode": "K-Means",
+  "K": 4,
+  "n_init": 50,
+  "random_state": 42,
+  "fitur": [
+    "log_jumlah_titik",
+    "log_frp_median",
+    "berulang",
+    "porsi_malam"
+  ],
+  "transformasi_fitur": [
+    {
+      "nama": "log_jumlah_titik",
+      "asal": "jumlah_titik",
+      "transformasi": "log1p",
+      "rata_rata": 1.788207,
+      "simpangan_baku": 0.875234
+    },
+    {
+      "nama": "log_frp_median",
+      "asal": "frp_median",
+      "transformasi": "log1p",
+      "rata_rata": 1.967704,
+      "simpangan_baku": 0.552506
+    },
+    {
+      "nama": "berulang",
+      "asal": "tahun_aktif",
+      "transformasi": "1 jika tahun_aktif = 2",
+      "rata_rata": 0.568781,
+      "simpangan_baku": 0.495247
+    },
+    {
+      "nama": "porsi_malam",
+      "asal": "porsi_malam",
+      "transformasi": "-",
+      "rata_rata": 0.062568,
+      "simpangan_baku": 0.198611
+    }
+  ],
+  "pusat_klaster": [
+    {
+      "klaster": 1,
+      "nama": "Berulang",
+      "risiko": "Tinggi",
+      "pusat_z": [
+        0.615215,
+        0.124989,
+        0.862549,
+        -0.191903
+      ]
+    },
+    {
+      "klaster": 2,
+      "nama": "Dominan malam",
+      "risiko": "Sedang",
+      "pusat_z": [
+        -0.152031,
+        -1.859132,
+        -0.499801,
+        3.688253
+      ]
+    },
+    {
+      "klaster": 3,
+      "nama": "Sporadis kuat",
+      "risiko": "Sedang",
+      "pusat_z": [
+        -0.682647,
+        1.573316,
+        -0.975265,
+        -0.280465
+      ]
+    },
+    {
+      "klaster": 4,
+      "nama": "Sporadis kecil",
+      "risiko": "Rendah",
+      "pusat_z": [
+        -0.864543,
+        -0.480745,
+        -1.14848,
+        -0.256867
+      ]
+    }
+  ],
+  "dbscan_pembanding": {
+    "eps": 0.6,
+    "min_pts": 8,
+    "eps_knee": 0.265
+  },
+  "sumber": {
+    "fitur_siap_model.csv": "d688fd6dcdf00596c937e40acb69cfa7fbe67b029223d3915703fd27b3a745c1"
+  }
+}

@@ -1,0 +1,4 @@
+,jumlah_klaster,noise_persen,silhouette,dbi,parameter,detik
+K-Means (K = 4),4,0.0,0.473,0.767,"K = 4, n_init = 50",0.097
+DBSCAN (eps = 0.6),5,1.332,0.481,0.715,"eps = 0.6, minPts = 8",0.129
+DBSCAN (eps knee = 0.265),18,8.333,0.091,1.137,"eps = 0.265, minPts = 8",0.07

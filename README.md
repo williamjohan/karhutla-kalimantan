@@ -4,7 +4,7 @@
 
 Fahrizal · Muhtar · William Johan Pakpahan · S1 Sistem Informasi, Universitas Dinamika
 
-## Status: Minggu ke-12 (Feature Engineering)
+## Status: Minggu ke-13 (Model Building)
 
 | Artefak wajib | Lokasi |
 |---|---|
@@ -20,6 +20,15 @@ Fahrizal · Muhtar · William Johan Pakpahan · S1 Sistem Informasi, Universitas
 | Kamus fitur | `04_fitur/KAMUS_FITUR.md` |
 | Laporan fitur (ukuran grid, seleksi, standardisasi, keputusan) | `04_fitur/Laporan_Fitur_M12_Kelompok2.docx` beserta tabel dan grafik |
 
+| Artefak Minggu ke-13 | Lokasi |
+|---|---|
+| Notebook model (pemilihan K, K-Means, DBSCAN pembanding) | `05_model/04_model_building.ipynb` |
+| Hasil klaster per sel | `05_model/hasil_klaster.csv` |
+| Model K-Means untuk data baru | `05_model/model_kmeans.json` |
+| Kamus hasil model | `05_model/KAMUS_MODEL.md` |
+| Laporan model | `05_model/Laporan_Model_M13_Kelompok2.docx` beserta tabel dan grafik |
+| Simulasi klasterisasi di browser | `docs/simklaster.js` (halaman *Sim. klaster*) |
+
 ## Struktur folder
 
 ```
@@ -29,7 +38,8 @@ Kelompok2_BigData_Karhutla/
 ├── 01_raw_data/          file asli, tidak pernah diubah
 ├── 02_clean_data/        notebook preprocessing + dataset bersih
 ├── 03_quality_report/    laporan kualitas data + tabel + grafik
-└── 04_fitur/             notebook fitur + tabel fitur + laporan fitur
+├── 04_fitur/             notebook fitur + tabel fitur + laporan fitur
+├── 05_model/             notebook model + hasil klaster + laporan model
 ```
 
 Folder untuk minggu berikutnya (model, evaluasi, prototype) ditambahkan bertahap dengan pola yang sama.
@@ -69,3 +79,4 @@ Halaman web statis yang menampilkan hasil tiap pertemuan di peta (Leaflet). Seti
 - **Mencoba di komputer sendiri:** `cd docs` lalu `python -m http.server 8000`, buka `http://localhost:8000`.
   (Membuka `index.html` langsung dengan klik dua kali tidak akan memuat data karena dibatasi browser.)
 - **Online:** GitHub Pages dengan sumber cabang `main`, folder `/docs`.
+5. Setelah itu jalankan `05_model/04_model_building.ipynb` (±15 detik). Checksum `hasil_klaster.csv` dan `model_kmeans.json` tercatat di `05_model/KAMUS_MODEL.md`.
