@@ -1,5 +1,5 @@
 /* Aplikasi progress Kelompok 2 · Karhutla Kalimantan
-   Data dibuat oleh tools/ekspor_web.py dari hasil notebook M11 dan M12. */
+   Data dibuat oleh tools/ekspor_web.py dari hasil notebook M11, M12, dan M13. */
 
 // Isi dengan alamat repo GitHub, misalnya 'https://github.com/nama-akun/karhutla-kalimantan'
 const REPO = 'https://github.com/williamjohan/karhutla-kalimantan';
@@ -21,9 +21,11 @@ const TAHAP = [
     isi: 'Titik dikumpulkan ke sel grid 0,05° (±5,6 km). Setiap sel diberi fitur karakter api; 32 sel curiga sumber panas tetap ditandai.',
     artefak: ['Tabel fitur 7.316 sel', 'Fitur siap model 7.284 sel (terstandar)', 'Laporan seleksi fitur'],
     file: '04_fitur/03_feature_engineering.ipynb' },
-  { m: 'M13', judul: 'Model building', status: 'berikut',
-    isi: 'K-Means pada empat fitur karakter api, penentuan jumlah klaster, dan DBSCAN sebagai pembanding.' },
-  { m: 'M14', judul: 'Evaluasi dan uji stabilitas', status: 'rencana',
+  { m: 'M13', judul: 'Model building', status: 'selesai', tab: 'm13',
+    isi: 'K-Means (K = 4) mengelompokkan 7.284 sel menjadi Berulang, Dominan malam, Sporadis kuat, dan Sporadis kecil. DBSCAN dengan fitur yang sama dipakai sebagai pembanding.',
+    artefak: ['Pemilihan K (elbow, silhouette, DBI, konsistensi seed)', 'Hasil klaster per sel dan model K-Means (JSON)', 'Perbandingan K-Means vs DBSCAN dan sensitivitas eps', 'Simulasi klasterisasi yang bisa dijalankan ulang di browser'],
+    file: '05_model/04_model_building.ipynb', sim: 'simklaster' },
+  { m: 'M14', judul: 'Evaluasi dan uji stabilitas', status: 'berikut',
     isi: 'Stabilitas klaster antar-seed dan bootstrap, serta validasi temporal 2024 → 2025.' },
   { m: 'M15', judul: 'Prototype dan insight', status: 'rencana',
     isi: 'Peta zona risiko final, rekomendasi, dan versi PWA agar bisa dibuka dari ponsel.' },
@@ -40,6 +42,7 @@ function gambarTimeline() {
         ${t.tab || (REPO && t.file) ? `<div class="aksi">
           ${t.tab ? `<button class="tombol" data-buka="${t.tab}">Lihat di peta</button>` : ''}
           ${t.m === 'M11' ? `<button class="tombol garis" data-buka="simulasi">Jalankan simulasi</button>` : ''}
+          ${t.sim ? `<button class="tombol garis" data-buka="${t.sim}">Jalankan simulasi</button>` : ''}
           ${REPO && t.file ? `<a class="tombol garis" target="_blank" rel="noopener" href="${REPO}/blob/main/${t.file}">Notebook</a>` : ''}
         </div>` : ''}
       </div></li>`).join('');
@@ -190,23 +193,88 @@ async function tampilM12() {
   ganti(g); memuat();
 }
 
+
+/* ---------------- M13 ---------------- */
+const KLASTER = [
+  { nama: 'Berulang', risiko: 'Tinggi', warna: '#b3261e', ket: 'Terbakar pada 2024 dan 2025, titiknya banyak' },
+  { nama: 'Dominan malam', risiko: 'Sedang', warna: '#5b3f8c', ket: 'Sebagian besar terdeteksi malam, api lemah tetapi bertahan' },
+  { nama: 'Sporadis kuat', risiko: 'Sedang', warna: '#e08a1e', ket: 'Jarang terbakar, tetapi apinya kuat (FRP tinggi)' },
+  { nama: 'Sporadis kecil', risiko: 'Rendah', warna: '#9bb7c6', ket: 'Jarang terbakar dan apinya kecil' },
+];
+const WARNA_DB = ['#2b5f7a', '#e08a1e', '#5b3f8c', '#3f7d4e', '#b3261e', '#8f877b', '#d4a017', '#6aa3b5'];
+let m13Mode = 'kmeans';
+async function tampilM13() {
+  memuat('Memuat hasil klaster…');
+  const [s, k] = await Promise.all([ambil('m12_sel.json'), ambil('m13_klaster.json')]);
+  const posisi = new Map(s.id.map((id, i) => [id, i]));
+  const nDb = Math.max(...k.dbscan) + 1, nNoise = k.dbscan.filter(v => v < 0).length;
+  const b = Object.fromEntries(k.banding.map(r => [r.metode.startsWith('K-Means') ? 'km' : r.metode.includes('knee') ? 'knee' : 'db', r]));
+  const pk = k.pemilihan_k;
+  $('#panel').innerHTML = `
+    <h2>M13 · Klaster</h2>
+    <p class="kecil">K-Means dengan K = 4 pada empat fitur karakter api per sel: jumlah titik, FRP median, berulang, dan porsi malam. Klik sel untuk melihat rinciannya.</p>
+    <h4>Tampilkan</h4>
+    <div class="pilih" id="pilih-mode">
+      <button data-k="kmeans" aria-pressed="${m13Mode === 'kmeans'}">K-Means (utama)</button>
+      <button data-k="dbscan" aria-pressed="${m13Mode === 'dbscan'}">DBSCAN (pembanding)</button>
+    </div>
+    ${m13Mode === 'kmeans' ? `
+    <h4>Klaster dan tingkat risiko</h4>
+    <table class="mini"><tr><th>Klaster</th><th>Sel</th><th>Titik</th></tr>
+      ${k.profil.map((p, i) => `<tr><td><span class="kotak" style="background:${KLASTER[i].warna}"></span>${p.nama_klaster} <span class="kecil">(${p.risiko.toLowerCase()})</span></td><td>${ribu(p.sel)}</td><td>${des(p.persen_titik, 0)}%</td></tr>`).join('')}
+    </table>
+    <p class="kecil">${KLASTER.map(c => `<b>${c.nama}</b>: ${c.ket}.`).join(' ')}</p>
+    <p class="catatan">Klaster <b>Berulang</b> hanya 54% dari sel, tetapi menampung 83% titik panas 2024–2025.</p>` : `
+    <h4>DBSCAN (eps = ${des(k.model.dbscan_pembanding.eps, 1)}, minPts = ${k.model.dbscan_pembanding.min_pts})</h4>
+    <div class="legenda">${Array.from({ length: nDb }, (_, i) => `<div><i style="background:${WARNA_DB[i % WARNA_DB.length]}"></i>D${i + 1} (${ribu(k.dbscan.filter(v => v === i).length)} sel)</div>`).join('')}
+      <div><i style="background:#000"></i>noise (${ribu(nNoise)} sel)</div></div>
+    <p class="catatan">DBSCAN menggabungkan Sporadis kuat dan Sporadis kecil ke satu klaster, lalu memecah Dominan malam menjadi beberapa klaster kecil. Struktur utamanya (berulang vs tidak) sama dengan K-Means.</p>`}
+    <h4>Mengapa K = 4?</h4>
+    <table class="mini"><tr><th>K</th><th>Silhouette ↑</th><th>DBI ↓</th></tr>
+      ${pk.filter(r => r.K <= 6).map(r => `<tr${r.K === 4 ? ' style="font-weight:700"' : ''}><td>${r.K}</td><td>${des(r.silhouette, 3)}</td><td>${des(r.dbi, 3)}</td></tr>`).join('')}</table>
+    <p class="kecil">Silhouette tertinggi di K = 3, DBI terbaik di K = 4. K = 4 dipilih karena memisahkan kelompok api jarang tetapi kuat.</p>
+    <h4>K-Means vs DBSCAN</h4>
+    <table class="mini"><tr><th></th><th>K-Means</th><th>DBSCAN</th><th>DBSCAN knee</th></tr>
+      <tr><td>Klaster</td><td>${b.km.jumlah_klaster}</td><td>${b.db.jumlah_klaster}</td><td>${b.knee.jumlah_klaster}</td></tr>
+      <tr><td>Noise</td><td>0%</td><td>${des(b.db.noise_persen)}%</td><td>${des(b.knee.noise_persen)}%</td></tr>
+      <tr><td>Silhouette</td><td>${des(b.km.silhouette, 3)}</td><td>${des(b.db.silhouette, 3)}</td><td>${des(b.knee.silhouette, 3)}</td></tr>
+      <tr><td>DBI</td><td>${des(b.km.dbi, 3)}</td><td>${des(b.db.dbi, 3)}</td><td>${des(b.knee.dbi, 3)}</td></tr></table>
+    <div class="aksi-sim"><button class="tombol garis" data-buka="simklaster">Coba sendiri di Simulasi klaster</button></div>`;
+  document.querySelectorAll('#pilih-mode button').forEach(x => x.onclick = () => { m13Mode = x.dataset.k; tampilM13(); });
+  document.querySelectorAll('#panel [data-buka]').forEach(x => x.onclick = () => buka(x.dataset.buka));
+  const h = s.ukuran / 2, kanvas = L.canvas({ padding: 0.3 }), g = L.layerGroup();
+  k.id.forEach((id, j) => {
+    const i = posisi.get(id), kl = k.klaster[j], db = k.dbscan[j];
+    const warna = m13Mode === 'kmeans' ? KLASTER[kl - 1].warna : db < 0 ? '#000' : WARNA_DB[db % WARNA_DB.length];
+    L.rectangle([[s.gy[i] - h, s.gx[i] - h], [s.gy[i] + h, s.gx[i] + h]], { renderer: kanvas, stroke: false, fillOpacity: 0.85, fillColor: warna })
+      .bindPopup(() => `<b>Sel #${id}</b> · ${s.prov[i]}<br><b style="color:${KLASTER[kl - 1].warna}">${KLASTER[kl - 1].nama}</b> (risiko ${KLASTER[kl - 1].risiko.toLowerCase()})
+        <table><tr><td>Jumlah titik</td><td><b>${ribu(s.jumlah[i])}</b></td></tr><tr><td>FRP median</td><td><b>${des(s.frp_med[i], 2)}</b> MW</td></tr>
+        <tr><td>Berulang</td><td>${s.berulang[i] ? 'Ya' : 'Tidak'}</td></tr><tr><td>Deteksi malam</td><td>${des(s.malam[i] * 100, 0)}%</td></tr>
+        <tr><td>DBSCAN</td><td>${db < 0 ? 'noise' : 'D' + (db + 1)}</td></tr></table>`).addTo(g);
+  });
+  ganti(g); memuat();
+}
+
 /* ---------------- Navigasi ---------------- */
 function buka(tab) {
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   $('#tab-progress').classList.toggle('aktif', tab === 'progress');
   $('#tab-sim').classList.toggle('aktif', tab === 'simulasi');
-  $('#tab-peta').classList.toggle('aktif', tab === 'm11' || tab === 'm12');
+  $('#tab-simk').classList.toggle('aktif', tab === 'simklaster');
+  $('#tab-peta').classList.toggle('aktif', ['m11', 'm12', 'm13'].includes(tab));
   history.replaceState(null, '', '#' + tab);
   if (tab === 'progress') return;
   if (tab === 'simulasi') { SIM.tampil(); return; }
+  if (tab === 'simklaster') { SIMK.tampil(); return; }
   siapkanPeta(); peta.invalidateSize();
   if (!peta._pas) { peta.fitBounds(BATAS); peta._pas = true; }
-  (tab === 'm11' ? tampilM11 : tampilM12)().catch(e => { memuat(); $('#panel').innerHTML = `<p class="catatan">Gagal memuat data: ${e.message}</p>`; });
+  ({ m11: tampilM11, m12: tampilM12, m13: tampilM13 })[tab]().catch(e => { memuat(); $('#panel').innerHTML = `<p class="catatan">Gagal memuat data: ${e.message}</p>`; });
 }
+const TABS = ['progress', 'm11', 'm12', 'm13', 'simulasi', 'simklaster'];
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => buka(b.dataset.tab));
 gambarTimeline();
-buka(['m11', 'm12', 'simulasi'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'progress');
+buka(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'progress');
 window.addEventListener('hashchange', () => {
   const t = location.hash.slice(1);
-  if (['progress', 'm11', 'm12', 'simulasi'].includes(t)) buka(t);
+  if (TABS.includes(t)) buka(t);
 });

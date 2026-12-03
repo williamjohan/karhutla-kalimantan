@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karhutla Kalimantan · Kelompok 2</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=202612031443">
+<link rel="stylesheet" href="style.css?v=202612031458">
 </head>
 <body>
 <header>
@@ -20,7 +20,9 @@
     <button role="tab" data-tab="progress" aria-selected="true">Progress</button>
     <button role="tab" data-tab="m11">M11 · Data bersih</button>
     <button role="tab" data-tab="m12">M12 · Fitur</button>
-    <button role="tab" data-tab="simulasi">Simulasi cleansing</button>
+    <button role="tab" data-tab="m13">M13 · Klaster</button>
+    <button role="tab" data-tab="simulasi">Sim. cleansing</button>
+    <button role="tab" data-tab="simklaster">Sim. klaster</button>
   </nav>
 </header>
 
@@ -37,6 +39,7 @@
 
   <!-- SIMULASI CLEANSING -->
   <section id="tab-sim" class="tab"><div id="sim"></div></section>
+  <section id="tab-simk" class="tab"><div id="simk"></div></section>
 
   <!-- PETA (dipakai M11 dan M12) -->
   <section id="tab-peta" class="tab">
@@ -46,7 +49,8 @@
 </main>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="simulasi.js?v=202612031443"></script>
-<script src="app.js?v=202612031443"></script>
+<script src="simulasi.js?v=202612031458"></script>
+<script src="simklaster.js?v=202612031458"></script>
+<script src="app.js?v=202612031458"></script>
 </body>
 </html>

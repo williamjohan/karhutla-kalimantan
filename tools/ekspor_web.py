@@ -43,3 +43,18 @@ simpan('m12_sel.json', {
     'jumlah': f.jumlah_titik.tolist(), 'hari': f.hari_aktif.tolist(), 'frp_med': f.frp_median.round(2).tolist(),
     'berulang': f.berulang.tolist(), 'malam': f.porsi_malam.round(3).tolist(), 'kemarau': f.porsi_kemarau.round(3).tolist(),
     'tetap': f.sumber_tetap.tolist()})
+
+# M13: hasil klaster per sel + fitur terstandar (untuk simulasi klasterisasi di browser)
+M = AKAR / '05_model'
+k = pd.read_csv(M / 'hasil_klaster.csv')
+z = pd.read_csv(AKAR / '04_fitur' / 'fitur_siap_model.csv').set_index('id_sel').loc[k.id_sel]
+model = json.loads((M / 'model_kmeans.json').read_text())
+tab = lambda n: pd.read_csv(M / 'tabel' / n)
+simpan('m13_klaster.json', {
+    'id': k.id_sel.tolist(), 'klaster': k.klaster.tolist(), 'dbscan': k.dbscan.tolist(),
+    'fitur': model['fitur'], 'z': [z[c].round(5).tolist() for c in model['fitur']],
+    'model': model,
+    'pemilihan_k': tab('tabel_1_pemilihan_k.csv').to_dict('records'),
+    'profil': tab('tabel_2_profil_klaster.csv').to_dict('records'),
+    'sensitivitas_dbscan': tab('tabel_3_sensitivitas_dbscan.csv').to_dict('records'),
+    'banding': tab('tabel_4_kmeans_vs_dbscan.csv').rename(columns={'Unnamed: 0': 'metode'}).to_dict('records')})
