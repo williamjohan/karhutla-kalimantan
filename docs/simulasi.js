@@ -353,7 +353,7 @@ const SIM = (() => {
   function siapkanPeta() {
     if (S.peta) { S.peta.invalidateSize(); return; }
     S.peta = L.map('sim-peta', { preferCanvas: true, zoomSnap: 0.25 }).fitBounds([[-11.5, 94.5], [6.5, 141.5]]);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 14, subdomains: 'abcd', attribution: '&copy; OpenStreetMap &copy; CARTO · NASA FIRMS' }).addTo(S.peta);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 14, opacity: 0.55, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · NASA FIRMS' }).addTo(S.peta);
     S.lapis = new LapisTitik().addTo(S.peta);
   }
   function gambarPeta(lama, baru, akhir) {

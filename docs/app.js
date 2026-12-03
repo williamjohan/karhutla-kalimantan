@@ -54,9 +54,9 @@ let peta, lapisan;
 function siapkanPeta() {
   if (peta) return;
   peta = L.map('peta', { preferCanvas: true, zoomSnap: 0.25 }).fitBounds(BATAS);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 14, subdomains: 'abcd',
-    attribution: '&copy; OpenStreetMap &copy; CARTO · Data titik panas: NASA FIRMS'
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 14, opacity: 0.55,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Data titik panas: NASA FIRMS'
   }).addTo(peta);
   ambil('kalimantan.geojson').then(g => L.geoJSON(g, {
     style: { color: '#5b544a', weight: 1, fill: false }, interactive: false
