@@ -194,12 +194,14 @@ async function tampilM12() {
 function buka(tab) {
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   $('#tab-progress').classList.toggle('aktif', tab === 'progress');
-  $('#tab-peta').classList.toggle('aktif', tab !== 'progress');
+  $('#tab-sim').classList.toggle('aktif', tab === 'simulasi');
+  $('#tab-peta').classList.toggle('aktif', tab === 'm11' || tab === 'm12');
   history.replaceState(null, '', '#' + tab);
   if (tab === 'progress') return;
+  if (tab === 'simulasi') { SIM.tampil(); return; }
   siapkanPeta(); peta.invalidateSize();
   if (!peta._pas) { peta.fitBounds(BATAS); peta._pas = true; }
-  ({ m11: tampilM11, m12: tampilM12, simulasi: SIM.tampil })[tab]().catch(e => { memuat(); $('#panel').innerHTML = `<p class="catatan">Gagal memuat data: ${e.message}</p>`; });
+  (tab === 'm11' ? tampilM11 : tampilM12)().catch(e => { memuat(); $('#panel').innerHTML = `<p class="catatan">Gagal memuat data: ${e.message}</p>`; });
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => buka(b.dataset.tab));
 gambarTimeline();

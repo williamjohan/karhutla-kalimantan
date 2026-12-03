@@ -87,10 +87,38 @@ code{font-size:11px;word-break:break-all;background:var(--bg);padding:1px 4px;bo
 }
 
 /* Simulasi cleansing */
-.pilihan-sumber{display:flex;flex-direction:column;gap:6px;font-size:13px}
-.pilihan-sumber input[type=file]{font-size:12px}
-.aksi-sim{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#tab-sim{overflow:auto}
+#sim{max-width:1100px;margin:0 auto;padding:24px 20px 60px;width:100%}
+.sim-kepala .lead{margin-bottom:8px}
+.fase{background:var(--kertas);border:1px solid var(--garis);border-radius:var(--r);padding:18px 20px;margin-top:16px}
+.fase.mati{opacity:.5}
+.fase h3{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.fase h3 span{width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-size:13px}
+.fase h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--redup);margin:16px 0 8px}
+.baris-aksi{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0;font-size:13.5px}
 .tombol:disabled{opacity:.5;cursor:wait}
+.tombol.besar{font-size:15px;padding:9px 18px;background:var(--ember);border-color:var(--ember)}
+.tombol.kecil-t{font-size:12px;padding:4px 10px}
+.angka.empat{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.angka span{word-break:break-all}
+.geser{overflow-x:auto}
+table.data td,table.data th{text-align:left;white-space:nowrap;padding:4px 8px}
+table.data.profil td:last-child{white-space:normal;min-width:260px}
+.lencana-k{font-size:10.5px;background:#fbe7de;color:var(--ember);padding:1px 6px;border-radius:999px;white-space:nowrap}
+.kolom-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.kolom-grid>div:first-child{column-count:2;column-gap:16px}
+.kolom-grid>div:first-child h4{column-span:all}
+.kolom-item{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:13px;break-inside:avoid;cursor:pointer}
+.kolom-item:hover{background:var(--bg)}
+.kolom-item input{margin-top:3px}
+.kolom-item small{display:block;color:var(--redup);font-size:11.5px;margin-top:1px}
+.ringkas-kolom{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:12px 0 8px;font-size:14px}
+.aksen{color:var(--ember)}
+.filter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:13px}
+.filter-grid label,.prov-grid label{display:block;margin:3px 0}
+.prov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 12px;font-size:12.5px}
+.f4-grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:16px;margin-top:10px}
+#sim-peta{height:520px;border-radius:8px;background:#e9e5dd}
 .tahapan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;counter-reset:t}
 .tahap{border:1px solid var(--garis);border-radius:8px;padding:8px 10px 8px 34px;position:relative;font-size:12.5px;counter-increment:t}
 .tahap:before{content:counter(t);position:absolute;left:9px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--garis);color:var(--redup);font-size:10.5px;display:grid;place-items:center}
@@ -109,3 +137,9 @@ table.contoh td,table.contoh th{font-size:11px;padding:3px}
 .vonis{font-weight:600;padding:8px 10px;border-radius:8px;margin-bottom:8px;font-size:13px}
 .vonis.ok,.ok{color:var(--hijau)} .vonis.ok{background:#e3f0e6}
 .vonis.beda,.beda{color:var(--ember)} .vonis.beda{background:#fbe7de}
+tr.terbaru td{background:#fdf3ee;font-weight:600}
+@media (max-width:760px){
+  .kolom-grid,.filter-grid,.f4-grid{grid-template-columns:1fr}
+  .kolom-grid>div:first-child{column-count:1}
+  #sim-peta{height:340px}
+}
