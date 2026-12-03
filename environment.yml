@@ -1,0 +1,12 @@
+name: karhutla
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - geopandas
+  - matplotlib
+  - scikit-learn
+  - jupyterlab
+  - ipykernel

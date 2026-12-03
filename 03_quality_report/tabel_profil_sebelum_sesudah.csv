@@ -1,0 +1,14 @@
+,"Sebelum (raw, Indonesia)","Sesudah (clean, Kalimantan)"
+jumlah baris,210498,61390
+rentang tanggal,2024-01-01 s.d. 2025-12-31,2024-01-01 s.d. 2025-12-30
+nilai kosong (sel),0,0
+baris duplikat,0,0
+type 0 / 1 / 2 / 3,181917 / 5474 / 21827 / 1280,61390 / 0 / 0 / 0
+confidence l / n / h,12102 / 192902 / 5494,0 / 58904 / 2486
+FRP median (MW),4.55,6.12
+FRP maksimum (MW),954.79,550.26
+bright_ti4 = 367 K (jenuh),5515,2486
+latitude min..maks,-10.976 .. 5.863,-4.173 .. 4.351
+longitude min..maks,95.047 .. 140.977,108.684 .. 118.982
+jumlah kolom,15,11
+jumlah provinsi,-,5

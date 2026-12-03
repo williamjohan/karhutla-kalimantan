@@ -1,0 +1,8 @@
+tahap,jumlah,dibuang
+Data mentah (2024 + 2025),210498,0
+Hapus duplikat,210498,0
+Hapus nilai kosong,210498,0
+Hanya type 0 (api vegetasi),181917,28581
+Hanya confidence n dan h,170405,11512
+Berada di wilayah daratan Indonesia,170391,14
+Hanya Pulau Kalimantan,61390,109001

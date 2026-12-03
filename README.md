@@ -1,0 +1,67 @@
+# Proyek Big Data · Kelompok 2
+
+**Analisis Spasial dan Klasterisasi Titik Panas Karhutla di Pulau Kalimantan Menggunakan K-Means Berbasis Data Satelit NASA FIRMS**
+
+Fahrizal · Muhtar · William Johan Pakpahan · S1 Sistem Informasi, Universitas Dinamika
+
+## Status: Minggu ke-12 (Feature Engineering)
+
+| Artefak wajib | Lokasi |
+|---|---|
+| 1. Raw data (file asli, sumber, periode, tanggal akses, ketentuan penggunaan) | `01_raw_data/` dan `01_raw_data/README_RAW_DATA.md` |
+| 2. Clean data (dataset hasil cleaning dan notebook preprocessing) | `02_clean_data/hotspot_kalimantan_clean.csv`, `02_clean_data/01_preprocessing.ipynb`, `02_clean_data/KAMUS_DATA.md` |
+| 3. Quality report (profil sebelum/sesudah, tabel masalah, keputusan cleaning) | `03_quality_report/Quality_Report_M11_Kelompok2.docx` beserta tabel CSV dan grafik |
+
+| Artefak Minggu ke-12 | Lokasi |
+|---|---|
+| Notebook feature engineering | `04_fitur/03_feature_engineering.ipynb` |
+| Tabel fitur per sel grid (nilai asli) | `04_fitur/fitur_grid.csv` |
+| Tabel fitur siap model (terstandar) | `04_fitur/fitur_siap_model.csv` dan `04_fitur/parameter_fitur.json` |
+| Kamus fitur | `04_fitur/KAMUS_FITUR.md` |
+| Laporan fitur (ukuran grid, seleksi, standardisasi, keputusan) | `04_fitur/Laporan_Fitur_M12_Kelompok2.docx` beserta tabel dan grafik |
+
+## Struktur folder
+
+```
+Kelompok2_BigData_Karhutla/
+├── README.md
+├── environment.yml
+├── 01_raw_data/          file asli, tidak pernah diubah
+├── 02_clean_data/        notebook preprocessing + dataset bersih
+├── 03_quality_report/    laporan kualitas data + tabel + grafik
+└── 04_fitur/             notebook fitur + tabel fitur + laporan fitur
+```
+
+Folder untuk minggu berikutnya (model, evaluasi, prototype) ditambahkan bertahap dengan pola yang sama.
+
+## Cara mengulang (reproduksi)
+
+1. Buka **Anaconda Prompt**, masuk ke folder ini, lalu buat environment sekali saja:
+
+   ```bash
+   conda env create -f environment.yml
+   conda activate karhutla
+   ```
+
+2. Jalankan notebook dari folder `02_clean_data`:
+
+   ```bash
+   cd 02_clean_data
+   jupyter lab
+   ```
+
+3. Buka `01_preprocessing.ipynb`, lalu pilih **Run → Run All Cells** (±1–2 menit).
+
+Notebook membaca file di `01_raw_data/` dan menulis ulang `hotspot_kalimantan_clean.csv` serta isi `03_quality_report/`. Hasilnya harus **61.390 baris**. Checksum file bersih tercatat di `KAMUS_DATA.md` untuk pembanding.
+
+4. Setelah itu jalankan `04_fitur/03_feature_engineering.ipynb` dengan cara yang sama (±10 detik). Hasilnya harus **7.316 sel** di `fitur_grid.csv` dan **7.284 sel** di `fitur_siap_model.csv`; checksum keduanya tercatat di `04_fitur/KAMUS_FITUR.md`.
+
+## Aplikasi web progress (`docs/`)
+
+Halaman web statis yang menampilkan hasil tiap pertemuan di peta (Leaflet). Setiap minggu ada bagian baru: M11 data bersih, M12 fitur per sel, lalu M13 klaster, dan seterusnya.
+
+- **Memperbarui data aplikasi** setelah notebook dijalankan ulang:
+  `python tools/ekspor_web.py` (membuat ulang file di `docs/data/`).
+- **Mencoba di komputer sendiri:** `cd docs` lalu `python -m http.server 8000`, buka `http://localhost:8000`.
+  (Membuka `index.html` langsung dengan klik dua kali tidak akan memuat data karena dibatasi browser.)
+- **Online:** GitHub Pages dengan sumber cabang `main`, folder `/docs`.
