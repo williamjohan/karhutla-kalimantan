@@ -85,3 +85,27 @@ code{font-size:11px;word-break:break-all;background:var(--bg);padding:1px 4px;bo
   #panel{width:100%;flex:1;min-height:0;border-right:0;border-top:1px solid var(--garis)}
   #peta{flex:none;height:46vh}
 }
+
+/* Simulasi cleansing */
+.pilihan-sumber{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.pilihan-sumber input[type=file]{font-size:12px}
+.aksi-sim{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tombol:disabled{opacity:.5;cursor:wait}
+.tahapan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;counter-reset:t}
+.tahap{border:1px solid var(--garis);border-radius:8px;padding:8px 10px 8px 34px;position:relative;font-size:12.5px;counter-increment:t}
+.tahap:before{content:counter(t);position:absolute;left:9px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--garis);color:var(--redup);font-size:10.5px;display:grid;place-items:center}
+.tahap.jalan{border-color:var(--ember)}
+.tahap.jalan:before{background:var(--ember);color:#fff;animation:denyut 1s infinite}
+.tahap.selesai:before{content:"✓";background:var(--hijau);color:#fff}
+.tahap.tunggu{opacity:.55}
+@keyframes denyut{50%{opacity:.4}}
+.tahap-kepala{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.tahap-angka{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tahap-angka em{font-style:normal;color:var(--ember)}
+.tahap-ket{color:var(--redup);margin-top:2px}
+.tahap details{margin-top:4px}
+.tahap summary{cursor:pointer;color:var(--biru)}
+table.contoh td,table.contoh th{font-size:11px;padding:3px}
+.vonis{font-weight:600;padding:8px 10px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.vonis.ok,.ok{color:var(--hijau)} .vonis.ok{background:#e3f0e6}
+.vonis.beda,.beda{color:var(--ember)} .vonis.beda{background:#fbe7de}

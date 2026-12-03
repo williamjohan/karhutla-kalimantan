@@ -15,7 +15,7 @@ const ambil = (() => { const c = {}; return f => (c[f] ??= fetch('data/' + f).th
 const TAHAP = [
   { m: 'M11', judul: 'Data preparation', status: 'selesai', tab: 'm11',
     isi: '210.498 titik mentah se-Indonesia dibersihkan menjadi 61.390 titik api vegetasi di Pulau Kalimantan.',
-    artefak: ['Raw data + README', 'Clean data + kamus data (checksum SHA-256)', 'Quality report'],
+    artefak: ['Raw data + README', 'Clean data + kamus data (checksum SHA-256)', 'Quality report', 'Simulasi cleansing yang bisa dijalankan ulang di browser'],
     file: '02_clean_data/01_preprocessing.ipynb' },
   { m: 'M12', judul: 'Feature engineering', status: 'selesai', tab: 'm12',
     isi: 'Titik dikumpulkan ke sel grid 0,05° (±5,6 km). Setiap sel diberi fitur karakter api; 32 sel curiga sumber panas tetap ditandai.',
@@ -39,6 +39,7 @@ function gambarTimeline() {
         ${t.artefak ? `<ul>${t.artefak.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
         ${t.tab || (REPO && t.file) ? `<div class="aksi">
           ${t.tab ? `<button class="tombol" data-buka="${t.tab}">Lihat di peta</button>` : ''}
+          ${t.m === 'M11' ? `<button class="tombol garis" data-buka="simulasi">Jalankan simulasi</button>` : ''}
           ${REPO && t.file ? `<a class="tombol garis" target="_blank" rel="noopener" href="${REPO}/blob/main/${t.file}">Notebook</a>` : ''}
         </div>` : ''}
       </div></li>`).join('');
@@ -198,12 +199,12 @@ function buka(tab) {
   if (tab === 'progress') return;
   siapkanPeta(); peta.invalidateSize();
   if (!peta._pas) { peta.fitBounds(BATAS); peta._pas = true; }
-  (tab === 'm11' ? tampilM11 : tampilM12)().catch(e => { memuat(); $('#panel').innerHTML = `<p class="catatan">Gagal memuat data: ${e.message}</p>`; });
+  ({ m11: tampilM11, m12: tampilM12, simulasi: SIM.tampil })[tab]().catch(e => { memuat(); $('#panel').innerHTML = `<p class="catatan">Gagal memuat data: ${e.message}</p>`; });
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => buka(b.dataset.tab));
 gambarTimeline();
-buka(['m11', 'm12'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'progress');
+buka(['m11', 'm12', 'simulasi'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'progress');
 window.addEventListener('hashchange', () => {
   const t = location.hash.slice(1);
-  if (['progress', 'm11', 'm12'].includes(t)) buka(t);
+  if (['progress', 'm11', 'm12', 'simulasi'].includes(t)) buka(t);
 });

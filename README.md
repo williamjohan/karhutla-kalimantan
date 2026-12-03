@@ -60,6 +60,10 @@ Notebook membaca file di `01_raw_data/` dan menulis ulang `hotspot_kalimantan_cl
 
 Halaman web statis yang menampilkan hasil tiap pertemuan di peta (Leaflet). Setiap minggu ada bagian baru: M11 data bersih, M12 fitur per sel, lalu M13 klaster, dan seterusnya.
 
+**Simulasi cleansing** (`docs/simulasi.js`) menjalankan ulang tahapan pembersihan M11 langsung di browser, dari file mentah FIRMS sampai file bersih, lalu mencocokkan hasilnya dengan notebook. Jumlah per tahap, jumlah per provinsi, dan checksum SHA-256 file bersih harus identik. Bisa juga dipakai untuk CSV FIRMS baru yang diunggah sendiri.
+
+**Tanpa install:** kedua notebook bisa dibuka di Google Colab. Sel pertama otomatis mengambil repo ini bila dijalankan di Colab.
+
 - **Memperbarui data aplikasi** setelah notebook dijalankan ulang:
   `python tools/ekspor_web.py` (membuat ulang file di `docs/data/`).
 - **Mencoba di komputer sendiri:** `cd docs` lalu `python -m http.server 8000`, buka `http://localhost:8000`.
