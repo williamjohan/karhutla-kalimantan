@@ -1,0 +1,38 @@
+{
+  "sumber": "hotspot_kalimantan_clean.csv",
+  "sha256_sumber": "8f6eedf6c1a0f4ed30b73557c7cc9d83cf131c58cda7733d1fda5139501dc57a",
+  "ukuran_sel_derajat": 0.05,
+  "definisi_malam": "jam UTC >= 12",
+  "definisi_kemarau": "bulan 7-10",
+  "aturan_sumber_tetap": "hari_aktif >= 30 dan porsi_malam >= 0.75; tidak ikut model",
+  "fitur_model": [
+    {
+      "nama": "log_jumlah_titik",
+      "asal": "jumlah_titik",
+      "transformasi": "log1p",
+      "rata_rata": 1.788207,
+      "simpangan_baku": 0.875234
+    },
+    {
+      "nama": "log_frp_median",
+      "asal": "frp_median",
+      "transformasi": "log1p",
+      "rata_rata": 1.967704,
+      "simpangan_baku": 0.552506
+    },
+    {
+      "nama": "berulang",
+      "asal": "tahun_aktif",
+      "transformasi": "1 jika tahun_aktif = 2",
+      "rata_rata": 0.568781,
+      "simpangan_baku": 0.495247
+    },
+    {
+      "nama": "porsi_malam",
+      "asal": "porsi_malam",
+      "transformasi": "-",
+      "rata_rata": 0.062568,
+      "simpangan_baku": 0.198611
+    }
+  ]
+}

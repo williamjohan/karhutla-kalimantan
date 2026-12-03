@@ -1,0 +1,5 @@
+ukuran_sel_derajat,sisi_km,luas_km2,jumlah_sel,sel_isi_1_titik_persen,median_titik_per_sel,maks_titik_per_sel
+0.01,1.1,1.2,32859,59.3,1.0,143
+0.02,2.2,5.0,19850,39.4,2.0,157
+0.05,5.6,31.0,7316,20.6,4.0,294
+0.1,11.1,123.9,2827,11.2,10.0,419

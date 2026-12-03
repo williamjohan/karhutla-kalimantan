@@ -1,0 +1,11 @@
+fitur,keputusan,sisi,alasan
+jumlah_titik,Dipakai,Frekuensi,Mewakili kelompok frekuensi; paling mudah dipahami pengguna aplikasi
+hari_aktif,Dibuang,Frekuensi,"rho 0,95 dengan jumlah_titik"
+frp_total,Dibuang,Frekuensi,"rho 0,90 dengan jumlah_titik dan 0,91 dengan frp_maks"
+tahun_aktif,Dipakai,Pengulangan,"rho 0,71 (di bawah batas); diubah jadi berulang 0/1"
+frp_rata,Dibuang,Intensitas,"rho 0,88 dengan frp_median dan 0,90 dengan frp_maks"
+frp_median,Dipakai,Intensitas,"Korelasi terendah dengan jumlah_titik (0,22); tahan nilai ekstrem"
+frp_maks,Dibuang,Intensitas,"rho 0,90 dengan frp_rata; satu piksel ekstrem menentukan nilainya"
+bt4_rata,Dibuang,Intensitas,"Tercampur suhu latar siang/malam (rho -0,47 dengan porsi_malam) dan jenuh di 367 K"
+porsi_malam,Dipakai,Waktu,Penanda api yang bertahan sampai malam (membara)
+porsi_kemarau,Atribut,Waktu,66% sel bernilai 1 sehingga kurang membedakan; disimpan untuk keterangan di aplikasi
