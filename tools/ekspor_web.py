@@ -1,0 +1,45 @@
+"""Mengekspor hasil notebook (M11, M12) menjadi data ringkas untuk aplikasi web di folder docs/.
+Jalankan dari akar repo:  python tools/ekspor_web.py
+"""
+import json, pathlib
+import pandas as pd, geopandas as gpd
+
+AKAR = pathlib.Path(__file__).resolve().parents[1]
+OUT = AKAR / 'docs' / 'data'; OUT.mkdir(parents=True, exist_ok=True)
+QR = AKAR / '03_quality_report'
+
+def simpan(nama, obj):
+    p = OUT / nama
+    p.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
+    print(f'{nama:24s} {p.stat().st_size / 1024:8.0f} KB')
+
+# Batas provinsi Kalimantan (disederhanakan agar ringan)
+prov = gpd.read_file(AKAR / '01_raw_data' / 'prov.geojson')
+prov = prov[prov.Propinsi.str.upper().str.startswith('KALIMANTAN')].copy()
+prov['nama'] = prov.Propinsi.str.title()
+prov['geometry'] = prov.geometry.simplify(0.01, preserve_topology=True)
+simpan('kalimantan.geojson', json.loads(prov[['nama', 'geometry']].to_json(drop_id=True)))
+
+# M11: titik bersih dalam format kolom (hemat ukuran)
+d = pd.read_csv(AKAR / '02_clean_data' / 'hotspot_kalimantan_clean.csv')
+simpan('m11_titik.json', {
+    'lat': d.latitude.round(4).tolist(), 'lon': d.longitude.round(4).tolist(),
+    'frp': d.frp.round(1).tolist(), 'tahun': d.tahun.tolist(), 'bulan': d.bulan.tolist(),
+    'malam': (d.acq_time_utc.str[:2].astype(int) >= 12).astype(int).tolist()})
+
+# M11: ringkasan cleaning
+log = pd.read_csv(QR / 'tabel_log_cleaning.csv')
+prv = pd.read_csv(QR / 'tabel_per_provinsi.csv')
+simpan('m11_ringkasan.json', {
+    'log': log.to_dict('records'), 'provinsi': prv.to_dict('records'),
+    'sha256': '8f6eedf6c1a0f4ed30b73557c7cc9d83cf131c58cda7733d1fda5139501dc57a'})
+
+# M12: fitur per sel
+f = pd.read_csv(AKAR / '04_fitur' / 'fitur_grid.csv')
+param = json.loads((AKAR / '04_fitur' / 'parameter_fitur.json').read_text())
+simpan('m12_sel.json', {
+    'ukuran': param['ukuran_sel_derajat'],
+    'id': f.id_sel.tolist(), 'gx': f.gx.tolist(), 'gy': f.gy.tolist(), 'prov': f.provinsi_utama.str.replace('Kalimantan ', 'Kal. ').tolist(),
+    'jumlah': f.jumlah_titik.tolist(), 'hari': f.hari_aktif.tolist(), 'frp_med': f.frp_median.round(2).tolist(),
+    'berulang': f.berulang.tolist(), 'malam': f.porsi_malam.round(3).tolist(), 'kemarau': f.porsi_kemarau.round(3).tolist(),
+    'tetap': f.sumber_tetap.tolist()})

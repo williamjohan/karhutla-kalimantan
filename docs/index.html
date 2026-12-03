@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karhutla Kalimantan · Kelompok 2</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="judul">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Titik Panas Karhutla Kalimantan</h1>
+      <p>Kelompok 2 · Big Data · Universitas Dinamika</p>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="progress" aria-selected="true">Progress</button>
+    <button role="tab" data-tab="m11">M11 · Data bersih</button>
+    <button role="tab" data-tab="m12">M12 · Fitur</button>
+  </nav>
+</header>
+
+<main>
+  <!-- PROGRESS -->
+  <section id="tab-progress" class="tab aktif">
+    <div class="progress-wrap">
+      <h2>Progress menuju UAS</h2>
+      <p class="lead">Analisis spasial dan klasterisasi titik panas karhutla di Pulau Kalimantan menggunakan K-Means, berbasis data satelit NASA FIRMS (VIIRS NOAA-20, 2024–2025). Setiap pertemuan menambah satu bagian ke aplikasi ini.</p>
+      <ol class="timeline" id="timeline"></ol>
+      <p class="kecil" id="info-repo"></p>
+    </div>
+  </section>
+
+  <!-- PETA (dipakai M11 dan M12) -->
+  <section id="tab-peta" class="tab">
+    <aside id="panel"></aside>
+    <div id="peta"></div>
+  </section>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
