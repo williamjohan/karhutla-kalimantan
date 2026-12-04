@@ -77,18 +77,27 @@ Notebook membaca file di `01_raw_data/` dan menulis ulang `hotspot_kalimantan_cl
 
 4. Setelah itu jalankan `04_fitur/03_feature_engineering.ipynb` dengan cara yang sama (±10 detik). Hasilnya harus **7.316 sel** di `fitur_grid.csv` dan **7.284 sel** di `fitur_siap_model.csv`; checksum keduanya tercatat di `04_fitur/KAMUS_FITUR.md`.
 
-## Aplikasi web progress (`docs/`)
+## Aplikasi web / PWA (`docs/`)
 
-Halaman web statis yang menampilkan hasil tiap pertemuan di peta (Leaflet). Setiap minggu ada bagian baru: M11 data bersih, M12 fitur per sel, lalu M13 klaster, dan seterusnya.
+Alamat: **https://williamjohan.github.io/karhutla-kalimantan/** · lingkup MVP: [`MVP_APLIKASI.md`](MVP_APLIKASI.md) · API: [`API.md`](API.md)
 
-**Simulasi cleansing** (`docs/simulasi.js`) menjalankan ulang pembersihan M11 di browser dalam 5 fase: (1) baca data mentah dan profil 15 kolom, (2) pilih kolom yang dipakai, (3) atur filter baris (type, confidence, wilayah, jarak pantai), (4) eksekusi tahap demi tahap dengan peta, (5) hasil, unduhan, dan riwayat eksekusi. Pilihan kolom dan filter bisa diubah lalu dieksekusi ulang. Dengan pengaturan *Sesuai notebook M11*, jumlah per tahap, jumlah per provinsi, dan checksum SHA-256 file bersih identik dengan notebook. Bisa juga dipakai untuk CSV FIRMS baru yang diunggah sendiri.
+Aplikasi punya dua bagian:
 
-**Tanpa install:** kedua notebook bisa dibuka di Google Colab. Sel pertama otomatis mengambil repo ini bila dijalankan di Colab.
+| Bagian | Halaman | Untuk |
+|---|---|---|
+| **Ruang produk** | Peta zona risiko · Insight & rekomendasi · Cek data terbaru | Petugas/perencana pencegahan karhutla |
+| **Ruang riset** (menu *Riset*) | Progress M11–M15 · M11 Data bersih · M12 Fitur · M13 Klaster · M14 Evaluasi · Simulasi cleansing · Simulasi klaster · API | Dosen penguji: bukti proses yang bisa dijalankan ulang |
 
-- **Memperbarui data aplikasi** setelah notebook dijalankan ulang:
-  `python tools/ekspor_web.py` (membuat ulang file di `docs/data/`).
-- **Mencoba di komputer sendiri:** `cd docs` lalu `python -m http.server 8000`, buka `http://localhost:8000`.
-  (Membuka `index.html` langsung dengan klik dua kali tidak akan memuat data karena dibatasi browser.)
-- **Online:** GitHub Pages dengan sumber cabang `main`, folder `/docs`.
-5. Setelah itu jalankan `05_model/04_model_building.ipynb` (±15 detik). Checksum `hasil_klaster.csv` dan `model_kmeans.json` tercatat di `05_model/KAMUS_MODEL.md`.
-6. Setelah itu jalankan `06_evaluasi/05_evaluation.ipynb` (±1 menit, termasuk 100 bootstrap). Checksum hasilnya tercatat di `06_evaluasi/KAMUS_EVALUASI.md`.
+- **Tampilan:** monitor penuh (panel di samping peta) dan ponsel (peta di atas, menu di bawah).
+- **PWA:** bisa dipasang ke layar utama (tombol *Pasang aplikasi* atau menu browser). Setelah kunjungan pertama, data dan halaman tetap terbuka tanpa internet; hanya latar peta OpenStreetMap yang butuh koneksi.
+- **Satu sumber angka:** semua angka berasal dari hasil notebook lewat skrip ekspor, tidak diketik manual.
+
+Memperbarui aplikasi setelah notebook dijalankan ulang:
+
+```bash
+python tools/ekspor_web.py   # data halaman riset  -> docs/data/
+python tools/ekspor_api.py   # API v1              -> docs/api/v1/
+python tools/set_versi.py    # penanda versi agar browser/PWA memuat file terbaru
+```
+
+Mencoba di komputer sendiri: dari akar repo jalankan `python -m http.server 8000`, lalu buka `http://localhost:8000/docs/`.

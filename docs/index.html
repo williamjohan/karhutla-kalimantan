@@ -2,55 +2,70 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karhutla Kalimantan · Kelompok 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zona Risiko Karhutla Kalimantan</title>
+<meta name="description" content="Peta zona risiko kebakaran hutan dan lahan Pulau Kalimantan dari klasterisasi titik panas satelit NASA FIRMS 2024–2025.">
+<meta name="theme-color" content="#26221d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon/ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Karhutla">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=202612031458">
+<link rel="stylesheet" href="style.css?v=202612041101">
 </head>
 <body>
 <header>
-  <div class="judul">
+  <a class="judul" href="#peta">
     <span class="logo" aria-hidden="true"></span>
     <div>
-      <h1>Titik Panas Karhutla Kalimantan</h1>
+      <h1>Zona Risiko Karhutla Kalimantan</h1>
       <p>Kelompok 2 · Big Data · Universitas Dinamika</p>
     </div>
-  </div>
-  <nav role="tablist">
-    <button role="tab" data-tab="progress" aria-selected="true">Progress</button>
-    <button role="tab" data-tab="m11">M11 · Data bersih</button>
-    <button role="tab" data-tab="m12">M12 · Fitur</button>
-    <button role="tab" data-tab="m13">M13 · Klaster</button>
-    <button role="tab" data-tab="simulasi">Sim. cleansing</button>
-    <button role="tab" data-tab="simklaster">Sim. klaster</button>
+  </a>
+  <button id="pasang" class="tombol garis kecil-t" hidden>Pasang aplikasi</button>
+  <nav id="nav-utama" aria-label="Menu utama">
+    <button data-tab="peta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg><span>Peta risiko</span></button>
+    <button data-tab="insight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg><span>Insight</span></button>
+    <button data-tab="cek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><span>Cek data</span></button>
+    <button data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2l-6-10V3"/></svg><span>Riset</span></button>
   </nav>
 </header>
+<nav id="subnav" aria-label="Menu riset" hidden>
+  <button data-tab="progress">Progress</button>
+  <button data-tab="m11">M11 · Data bersih</button>
+  <button data-tab="m12">M12 · Fitur</button>
+  <button data-tab="m13">M13 · Klaster</button>
+  <button data-tab="m14">M14 · Evaluasi</button>
+  <button data-tab="simulasi">Sim. cleansing</button>
+  <button data-tab="simklaster">Sim. klaster</button>
+  <button data-tab="api">API</button>
+</nav>
 
 <main>
-  <!-- PROGRESS -->
-  <section id="tab-progress" class="tab aktif">
-    <div class="progress-wrap">
-      <h2>Progress menuju UAS</h2>
-      <p class="lead">Analisis spasial dan klasterisasi titik panas karhutla di Pulau Kalimantan menggunakan K-Means, berbasis data satelit NASA FIRMS (VIIRS NOAA-20, 2024–2025). Setiap pertemuan menambah satu bagian ke aplikasi ini.</p>
-      <ol class="timeline" id="timeline"></ol>
-      <p class="kecil" id="info-repo"></p>
-    </div>
-  </section>
-
-  <!-- SIMULASI CLEANSING -->
-  <section id="tab-sim" class="tab"><div id="sim"></div></section>
-  <section id="tab-simk" class="tab"><div id="simk"></div></section>
-
-  <!-- PETA (dipakai M11 dan M12) -->
   <section id="tab-peta" class="tab">
     <aside id="panel"></aside>
     <div id="peta"></div>
   </section>
+  <section id="tab-insight" class="tab"><div id="insight" class="halaman"></div></section>
+  <section id="tab-cek" class="tab"><div id="cek" class="halaman"></div></section>
+  <section id="tab-progress" class="tab">
+    <div class="progress-wrap">
+      <h2>Progress penelitian M11–M15</h2>
+      <p class="lead">Analisis spasial dan klasterisasi titik panas karhutla di Pulau Kalimantan menggunakan K-Means, berbasis data satelit NASA FIRMS (VIIRS NOAA-20, 2024–2025). Setiap tahap punya notebook yang bisa dijalankan ulang, laporan, dan halaman di aplikasi ini.</p>
+      <ol class="timeline" id="timeline"></ol>
+      <p class="kecil" id="info-repo"></p>
+    </div>
+  </section>
+  <section id="tab-sim" class="tab"><div id="sim"></div></section>
+  <section id="tab-simk" class="tab"><div id="simk"></div></section>
+  <section id="tab-api" class="tab"><div id="api" class="halaman"></div></section>
 </main>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="simulasi.js?v=202612031458"></script>
-<script src="simklaster.js?v=202612031458"></script>
-<script src="app.js?v=202612031458"></script>
+<script src="simulasi.js?v=202612041101"></script>
+<script src="simklaster.js?v=202612041101"></script>
+<script src="produk.js?v=202612041101"></script>
+<script src="app.js?v=202612041101"></script>
 </body>
 </html>

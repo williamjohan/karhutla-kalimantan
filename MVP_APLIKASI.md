@@ -1,7 +1,7 @@
 # Grooming MVP Aplikasi Web · Kelompok 2 Big Data
 
 **Proyek:** Analisis Spasial dan Klasterisasi Titik Panas Karhutla di Pulau Kalimantan Menggunakan K-Means Berbasis Data Satelit NASA FIRMS
-**Status dokumen:** draf untuk disepakati kelompok · 4 Desember 2026
+**Status dokumen:** disepakati 4 Desember 2026 (K1 opsi A: API JSON statis + web/PWA) · MVP P1–P7 sudah dibangun
 **Acuan:** slide dosen *Target Pencapaian Proyek Big Data Menuju UAS* (M11–M15 dan 8 poin presentasi UAS), proposal/blueprint kelompok, dan hasil M11–M13 di repo ini.
 
 Dokumen ini menjawab dua hal:
@@ -91,10 +91,11 @@ Format setiap bagian: **target dosen** (dari slide) → **pertanyaan yang dijawa
   - *DBSCAN angkanya lebih bagus, kenapa bukan itu?* Silhouette DBSCAN dihitung tanpa noise, dan DBSCAN tidak bisa memisahkan kelompok api kuat.
   - *Mana training dan testing-nya?* Dijawab di M14 lewat validasi temporal (K3).
 
-### M14 · Evaluation · ⏳ berikutnya
+### M14 · Evaluation · ✅ selesai
 
 - **Target dosen:** evaluasi model, perbandingan hasil, analisis kesalahan dan interpretasi. *Luaran:* tabel evaluasi + grafik + pembahasan.
 - **Pertanyaan yang dijawab:** apakah klasternya bisa dipercaya dan berguna?
+- **Hasil (ringkas):** stabil (ARI bootstrap 0,990; Jaccard ≥ 0,96). Zona risiko tinggi dari data 2024 menangkap 56,7% titik 2025 pada 44,6% luas (lift 1,27), dan 83% selnya terbakar lagi. Urutan jumlah titik tahun lalu menangkap 65,1% pada luas yang sama, sehingga aplikasi memakai klaster untuk jenis penanganan dan jumlah titik untuk urutan prioritas. Label Dominan malam tetap Sedang (K4 terjawab).
 - **Rencana uji** (semua dalam satu notebook `06_evaluasi/05_evaluation.ipynb`):
 
 | Uji | Cara | Ukuran | Menjawab |
@@ -112,7 +113,7 @@ Format setiap bagian: **target dosen** (dari slide) → **pertanyaan yang dijawa
   - *Model unsupervised kok diuji?* Yang diuji kegunaannya: apakah zona yang ditandai berisiko benar-benar terbakar lagi.
   - *Kalau K-Means kalah dari baseline?* Itu tetap hasil yang sah dan harus dilaporkan. Nilai tambah K-Means lalu dijelaskan dari sisi lain, misalnya klaster Dominan malam dan Sporadis kuat yang tidak terlihat dari jumlah titik saja.
 
-### M15 · Integrasi & Prototype · 🗓 rencana
+### M15 · Integrasi & Prototype · ⏳ berjalan (MVP aplikasi selesai; tersisa laporan akhir dan slide UAS)
 
 - **Target dosen:** dataset final → hasil analisis → temuan utama → dashboard/prototype. Prototype dapat dijalankan, visualisasi selesai, dan draf laporan akhir tersedia.
 - **Pertanyaan yang dijawab:** apa makna hasilnya, keputusan apa yang didukung, dan bagaimana sistem dipakai?
