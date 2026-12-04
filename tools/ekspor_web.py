@@ -58,3 +58,26 @@ simpan('m13_klaster.json', {
     'profil': tab('tabel_2_profil_klaster.csv').to_dict('records'),
     'sensitivitas_dbscan': tab('tabel_3_sensitivitas_dbscan.csv').to_dict('records'),
     'banding': tab('tabel_4_kmeans_vs_dbscan.csv').rename(columns={'Unnamed: 0': 'metode'}).to_dict('records')})
+
+# M14: ringkasan evaluasi, kurva tangkapan, dan sel validasi temporal
+E = AKAR / '06_evaluasi'
+ring = json.loads((E / 'ringkasan_evaluasi.json').read_text())
+v = pd.read_csv(E / 'validasi_temporal_sel.csv', keep_default_na=False)
+import numpy as np
+tot25 = ring['e3_temporal']['titik_uji_2025']
+tingkat = v.risiko.map({'Tinggi': 0, 'Sedang': 1, 'Rendah': 2})
+acak = np.random.default_rng(42).random(len(v))
+urutan = {'baseline': v.jumlah_titik.sort_values(ascending=False, kind='mergesort').index,
+          'kmeans': pd.DataFrame({'t': tingkat, 'a': acak}).sort_values(['t', 'a'], kind='mergesort').index,
+          'kmeans_jumlah': pd.DataFrame({'t': tingkat, 'j': -v.jumlah_titik}).sort_values(['t', 'j'], kind='mergesort').index}
+titik = v.titik_2025.to_numpy()
+pos = np.linspace(0, len(v), 51).astype(int)
+kurva = {n: [0.0] + [round(float(titik[list(ix)][:p].sum() / tot25 * 100), 2) for p in pos[1:]] for n, ix in urutan.items()}
+tab = lambda n: pd.read_csv(E / 'tabel' / n)
+simpan('m14_evaluasi.json', {
+    'ringkasan': ring, 'kurva': {'x': [round(p / len(v) * 100, 1) for p in pos], **kurva},
+    'seed': tab('tabel_1_stabilitas_seed.csv').to_dict('records'),
+    'bootstrap': tab('tabel_2_stabilitas_bootstrap.csv').rename(columns={'Unnamed: 0': 'klaster'}).to_dict('records'),
+    'kesalahan': tab('tabel_5_analisis_kesalahan.csv').rename(columns={'Unnamed: 0': 'provinsi'}).to_dict('records'),
+    'sel': {'gx': v.gx.tolist(), 'gy': v.gy.tolist(), 'risiko': v.risiko.tolist(), 'klaster': v.nama_klaster.tolist(),
+            'titik_2024': v.jumlah_titik.tolist(), 'titik_2025': v.titik_2025.astype(int).tolist(), 'kesalahan': v.kesalahan.tolist()}})

@@ -4,7 +4,7 @@
 
 Fahrizal · Muhtar · William Johan Pakpahan · S1 Sistem Informasi, Universitas Dinamika
 
-## Status: Minggu ke-13 (Model Building)
+## Status: Minggu ke-14 (Evaluation)
 
 Rencana M14–M15 dan lingkup MVP aplikasi web: lihat [`MVP_APLIKASI.md`](MVP_APLIKASI.md).
 
@@ -31,6 +31,14 @@ Rencana M14–M15 dan lingkup MVP aplikasi web: lihat [`MVP_APLIKASI.md`](MVP_AP
 | Laporan model | `05_model/Laporan_Model_M13_Kelompok2.docx` beserta tabel dan grafik |
 | Simulasi klasterisasi di browser | `docs/simklaster.js` (halaman *Sim. klaster*) |
 
+| Artefak Minggu ke-14 | Lokasi |
+|---|---|
+| Notebook evaluasi (E1–E6: stabilitas, validasi temporal, baseline, kesalahan) | `06_evaluasi/05_evaluation.ipynb` |
+| Ringkasan angka evaluasi | `06_evaluasi/ringkasan_evaluasi.json` |
+| Hasil validasi temporal per sel | `06_evaluasi/validasi_temporal_sel.csv` |
+| Kamus hasil evaluasi | `06_evaluasi/KAMUS_EVALUASI.md` |
+| Laporan evaluasi | `06_evaluasi/Laporan_Evaluasi_M14_Kelompok2.docx` beserta tabel dan grafik |
+
 ## Struktur folder
 
 ```
@@ -42,6 +50,7 @@ Kelompok2_BigData_Karhutla/
 ├── 03_quality_report/    laporan kualitas data + tabel + grafik
 ├── 04_fitur/             notebook fitur + tabel fitur + laporan fitur
 ├── 05_model/             notebook model + hasil klaster + laporan model
+├── 06_evaluasi/          notebook evaluasi + validasi temporal + laporan evaluasi
 ```
 
 Folder untuk minggu berikutnya (model, evaluasi, prototype) ditambahkan bertahap dengan pola yang sama.
@@ -82,3 +91,4 @@ Halaman web statis yang menampilkan hasil tiap pertemuan di peta (Leaflet). Seti
   (Membuka `index.html` langsung dengan klik dua kali tidak akan memuat data karena dibatasi browser.)
 - **Online:** GitHub Pages dengan sumber cabang `main`, folder `/docs`.
 5. Setelah itu jalankan `05_model/04_model_building.ipynb` (±15 detik). Checksum `hasil_klaster.csv` dan `model_kmeans.json` tercatat di `05_model/KAMUS_MODEL.md`.
+6. Setelah itu jalankan `06_evaluasi/05_evaluation.ipynb` (±1 menit, termasuk 100 bootstrap). Checksum hasilnya tercatat di `06_evaluasi/KAMUS_EVALUASI.md`.

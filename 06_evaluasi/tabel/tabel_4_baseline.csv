@@ -1,0 +1,5 @@
+,sel_diperiksa,persen_luas,persen_titik_2025_tertangkap,presisi_sel_terbakar_lagi,area_di_bawah_kurva
+Baseline: jumlah titik 2024,2653.0,44.63,65.11,86.73,61.72
+K-Means saja,2653.0,44.63,56.69,83.15,54.15
+K-Means + jumlah titik,2653.0,44.63,56.69,83.15,59.44
+Acak,2653.0,44.63,39.34,69.7,44.07

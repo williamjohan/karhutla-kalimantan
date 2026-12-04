@@ -1,0 +1,111 @@
+{
+  "e1_seed": {
+    "ari_rata2_ninit1": 0.719,
+    "ari_min_ninit1": 0.531,
+    "ari_min_ninit10": 0.991
+  },
+  "e2_bootstrap": {
+    "ari_rata2": 0.99,
+    "ari_min": 0.964,
+    "jaccard": {
+      "Berulang": 0.998,
+      "Dominan malam": 0.99,
+      "Sporadis kuat": 0.96,
+      "Sporadis kecil": 0.986
+    }
+  },
+  "e3_temporal": {
+    "titik_latih_2024": 30870,
+    "sel_latih": 5944,
+    "titik_uji_2025": 27913,
+    "persen_lokasi_baru": 11.85,
+    "persen_sel_terbakar_lagi_semua": 69.7,
+    "per_klaster": [
+      {
+        "klaster": "Berulang",
+        "risiko": "Tinggi",
+        "sel": 2653,
+        "titik_2024": 21367,
+        "titik_2025": 15824.0,
+        "sel_terbakar_lagi": 83.15,
+        "persen_luas": 44.63,
+        "persen_titik_2025": 56.69,
+        "lift": 1.27
+      },
+      {
+        "klaster": "Dominan malam",
+        "risiko": "Sedang",
+        "sel": 331,
+        "titik_2024": 1691,
+        "titik_2025": 1113.0,
+        "sel_terbakar_lagi": 49.55,
+        "persen_luas": 5.57,
+        "persen_titik_2025": 3.99,
+        "lift": 0.72
+      },
+      {
+        "klaster": "Sporadis kuat",
+        "risiko": "Sedang",
+        "sel": 1134,
+        "titik_2024": 4652,
+        "titik_2025": 4237.0,
+        "sel_terbakar_lagi": 70.11,
+        "persen_luas": 19.08,
+        "persen_titik_2025": 15.18,
+        "lift": 0.8
+      },
+      {
+        "klaster": "Sporadis kecil",
+        "risiko": "Rendah",
+        "sel": 1826,
+        "titik_2024": 3160,
+        "titik_2025": 3431.0,
+        "sel_terbakar_lagi": 53.56,
+        "persen_luas": 30.72,
+        "persen_titik_2025": 12.29,
+        "lift": 0.4
+      }
+    ]
+  },
+  "e4_baseline": [
+    {
+      "cara": "Baseline: jumlah titik 2024",
+      "sel_diperiksa": 2653.0,
+      "persen_luas": 44.63,
+      "persen_titik_2025_tertangkap": 65.11,
+      "presisi_sel_terbakar_lagi": 86.73,
+      "area_di_bawah_kurva": 61.72
+    },
+    {
+      "cara": "K-Means saja",
+      "sel_diperiksa": 2653.0,
+      "persen_luas": 44.63,
+      "persen_titik_2025_tertangkap": 56.69,
+      "presisi_sel_terbakar_lagi": 83.15,
+      "area_di_bawah_kurva": 54.15
+    },
+    {
+      "cara": "K-Means + jumlah titik",
+      "sel_diperiksa": 2653.0,
+      "persen_luas": 44.63,
+      "persen_titik_2025_tertangkap": 56.69,
+      "presisi_sel_terbakar_lagi": 83.15,
+      "area_di_bawah_kurva": 59.44
+    },
+    {
+      "cara": "Acak",
+      "sel_diperiksa": 2653.0,
+      "persen_luas": 44.63,
+      "persen_titik_2025_tertangkap": 39.34,
+      "presisi_sel_terbakar_lagi": 69.7,
+      "area_di_bawah_kurva": 44.07
+    }
+  ],
+  "e5_kesalahan": {
+    "terlewat": 48,
+    "alarm_palsu": 447,
+    "sel_lokasi_baru": 1341,
+    "sel_lokasi_baru_10": 31
+  },
+  "e6_label_dominan_malam": "Sedang"
+}
