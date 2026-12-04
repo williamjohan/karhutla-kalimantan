@@ -77,20 +77,14 @@ Notebook membaca file di `01_raw_data/` dan menulis ulang `hotspot_kalimantan_cl
 
 4. Setelah itu jalankan `04_fitur/03_feature_engineering.ipynb` dengan cara yang sama (±10 detik). Hasilnya harus **7.316 sel** di `fitur_grid.csv` dan **7.284 sel** di `fitur_siap_model.csv`; checksum keduanya tercatat di `04_fitur/KAMUS_FITUR.md`.
 
-## Aplikasi web / PWA (`docs/`)
+## Situs riset dan API (`docs/`) + aplikasi Bara (repo terpisah)
 
-Alamat: **https://williamjohan.github.io/karhutla-kalimantan/** · lingkup MVP: [`MVP_APLIKASI.md`](MVP_APLIKASI.md) · API: [`API.md`](API.md)
-
-Aplikasi punya dua bagian:
-
-| Bagian | Halaman | Untuk |
+| | Alamat | Isi |
 |---|---|---|
-| **Ruang produk** | Peta zona risiko · Insight & rekomendasi · Cek data terbaru | Petugas/perencana pencegahan karhutla |
-| **Ruang riset** (menu *Riset*) | Progress M11–M15 · M11 Data bersih · M12 Fitur · M13 Klaster · M14 Evaluasi · Simulasi cleansing · Simulasi klaster · API | Dosen penguji: bukti proses yang bisa dijalankan ulang |
+| **Aplikasi Bara** (untuk pengguna) | https://williamjohan.github.io/karhutla-app/ · repo [karhutla-app](https://github.com/williamjohan/karhutla-app) | Next.js + PWA: peta zona risiko, insight, cek titik FIRMS terbaru. Hanya membaca API. |
+| **Situs riset dan API** (repo ini) | https://williamjohan.github.io/karhutla-kalimantan/ | Progress M11–M15, halaman hasil M11–M14, simulasi cleansing dan klasterisasi, serta **API v1** (`docs/api/v1/`, dokumentasi [`API.md`](API.md)). |
 
-- **Tampilan:** monitor penuh (panel di samping peta) dan ponsel (peta di atas, menu di bawah).
-- **PWA:** bisa dipasang ke layar utama (tombol *Pasang aplikasi* atau menu browser). Setelah kunjungan pertama, data dan halaman tetap terbuka tanpa internet; hanya latar peta OpenStreetMap yang butuh koneksi.
-- **Satu sumber angka:** semua angka berasal dari hasil notebook lewat skrip ekspor, tidak diketik manual.
+Pemisahan ini sesuai kontribusi proposal: mesin analitik (notebook + API) terpisah dari aplikasi penyaji. Situs riset bisa dipasang sebagai PWA dan semua angkanya berasal dari hasil notebook lewat skrip ekspor.
 
 Memperbarui aplikasi setelah notebook dijalankan ulang:
 

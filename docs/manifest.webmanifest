@@ -1,17 +1,30 @@
 {
-  "name": "Zona Risiko Karhutla Kalimantan",
-  "short_name": "Karhutla",
+  "name": "Riset dan API Karhutla Kalimantan",
+  "short_name": "Riset Karhutla",
   "description": "Peta zona risiko kebakaran hutan dan lahan Pulau Kalimantan dari klasterisasi titik panas NASA FIRMS 2024–2025.",
   "lang": "id",
-  "start_url": "./#peta",
+  "start_url": "./#progress",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#faf8f5",
   "theme_color": "#26221d",
   "icons": [
-    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "ikon/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "ikon/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "ikon/ikon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

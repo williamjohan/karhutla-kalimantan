@@ -29,9 +29,9 @@ const TAHAP = [
     isi: 'Klaster stabil (ARI bootstrap 0,990). Model dari data 2024 menangkap 56,7% titik 2025 pada 44,6% luas (lift 1,27). Untuk urutan prioritas, jumlah titik tahun lalu lebih baik (65,1%), sehingga aplikasi memakai keduanya.',
     artefak: ['Uji stabilitas seed dan bootstrap (ARI, Jaccard)', 'Validasi temporal 2024 → 2025 (padanan training–testing)', 'Perbandingan dengan baseline dan analisis kesalahan', 'Laporan evaluasi'],
     file: '06_evaluasi/05_evaluation.ipynb' },
-  { m: 'M15', judul: 'Integrasi dan prototype', status: 'berikut', tab: 'peta',
-    isi: 'Aplikasi web/PWA: peta zona risiko, insight dan rekomendasi, cek data FIRMS terbaru, serta API JSON read-only. Draf laporan akhir dan slide UAS.',
-    artefak: ['Peta zona risiko', 'Insight dan rekomendasi', 'Cek data terbaru', 'API v1 + dokumentasi', 'PWA (bisa dipasang di ponsel)'] },
+  { m: 'M15', judul: 'Integrasi dan prototype', status: 'berikut', link: 'https://williamjohan.github.io/karhutla-app/',
+    isi: 'Hasil analitik disajikan sebagai API JSON read-only, lalu dibaca aplikasi Bara (Next.js, PWA) di repo terpisah: peta zona risiko, insight dan rekomendasi, serta cek titik FIRMS terbaru.',
+    artefak: ['API v1 + dokumentasi (repo ini)', 'Aplikasi Bara (repo karhutla-app)', 'Draf laporan akhir dan slide UAS'] },
 ];
 const LABEL = { selesai: 'Selesai', berikut: 'Berikutnya', rencana: 'Rencana' };
 
@@ -42,10 +42,11 @@ function gambarTimeline() {
         <h3>${t.m} · ${t.judul} <span class="lencana">${LABEL[t.status]}</span></h3>
         <p>${t.isi}</p>
         ${t.artefak ? `<ul>${t.artefak.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
-        ${t.tab || (REPO && t.file) ? `<div class="aksi">
+        ${t.tab || t.link || (REPO && t.file) ? `<div class="aksi">
           ${t.tab ? `<button class="tombol" data-buka="${t.tab}">${t.tab === 'peta' ? 'Buka aplikasi' : 'Lihat di peta'}</button>` : ''}
           ${t.m === 'M11' ? `<button class="tombol garis" data-buka="simulasi">Jalankan simulasi</button>` : ''}
           ${t.sim ? `<button class="tombol garis" data-buka="${t.sim}">Jalankan simulasi</button>` : ''}
+          ${t.link ? `<a class="tombol" href="${t.link}">Buka aplikasi Bara</a>` : ''}
           ${REPO && t.file ? `<a class="tombol garis" target="_blank" rel="noopener" href="${REPO}/blob/main/${t.file}">Notebook</a>` : ''}
         </div>` : ''}
       </div></li>`).join('');
@@ -324,10 +325,10 @@ const RUTE = {
   api:        { sec: 'tab-api', ruang: 'riset', tampil: () => tampilApi() },
 };
 function buka(tab) {
-  if (!RUTE[tab]) tab = 'peta';
+  if (!RUTE[tab]) tab = 'progress';
   const R = RUTE[tab];
   document.querySelectorAll('.tab').forEach(s => s.classList.toggle('aktif', s.id === R.sec));
-  document.querySelectorAll('#nav-utama button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === R.ruang || (R.ruang === 'riset' && b.dataset.tab === 'progress')));
+  document.querySelectorAll('#nav-utama button').forEach(b => b.setAttribute('aria-selected', (b.dataset.tab === 'api' ? tab === 'api' : R.ruang === 'riset' && tab !== 'api') || b.dataset.tab === R.ruang));
   document.querySelectorAll('#subnav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   $('#subnav').hidden = R.ruang !== 'riset';
   if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab);
@@ -337,7 +338,7 @@ function buka(tab) {
 document.querySelectorAll('#nav-utama button, #subnav button').forEach(b => b.onclick = () => buka(b.dataset.tab));
 document.addEventListener('click', e => { const t = e.target.closest('[data-buka]'); if (t) { e.preventDefault(); buka(t.dataset.buka); } });
 gambarTimeline();
-buka(location.hash.slice(1) || 'peta');
+buka(location.hash.slice(1) || 'progress');
 window.addEventListener('hashchange', () => buka(location.hash.slice(1)));
 
 /* ---------------- PWA ---------------- */

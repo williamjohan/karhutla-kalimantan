@@ -1,7 +1,7 @@
 # Grooming MVP Aplikasi Web · Kelompok 2 Big Data
 
 **Proyek:** Analisis Spasial dan Klasterisasi Titik Panas Karhutla di Pulau Kalimantan Menggunakan K-Means Berbasis Data Satelit NASA FIRMS
-**Status dokumen:** disepakati 4 Desember 2026 (K1 opsi A: API JSON statis + web/PWA) · MVP P1–P7 sudah dibangun
+**Status dokumen:** disepakati 4 Desember 2026 (K1 opsi A: API JSON statis + web/PWA). MVP P1–P7 sudah dibangun. Ruang produk dipindah ke aplikasi terpisah **Bara** (Next.js + TypeScript, repo `karhutla-app`) yang membaca API; repo ini menjadi situs riset dan API.
 **Acuan:** slide dosen *Target Pencapaian Proyek Big Data Menuju UAS* (M11–M15 dan 8 poin presentasi UAS), proposal/blueprint kelompok, dan hasil M11–M13 di repo ini.
 
 Dokumen ini menjawab dua hal:
