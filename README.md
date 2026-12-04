@@ -81,7 +81,7 @@ Notebook membaca file di `01_raw_data/` dan menulis ulang `hotspot_kalimantan_cl
 
 | | Alamat | Isi |
 |---|---|---|
-| **Aplikasi Bara** (untuk pengguna) | https://williamjohan.github.io/karhutla-app/ · repo [karhutla-app](https://github.com/williamjohan/karhutla-app) | Next.js + PWA: peta zona risiko, insight, cek titik FIRMS terbaru. Hanya membaca API. |
+| **Aplikasi Bara** (untuk pengguna) | https://karhutla-app-livid.vercel.app/ · repo [karhutla-app](https://github.com/williamjohan/karhutla-app) | Next.js + PWA: peta zona risiko, insight, cek titik FIRMS terbaru. Hanya membaca API. |
 | **Situs riset dan API** (repo ini) | https://williamjohan.github.io/karhutla-kalimantan/ | Progress M11–M15, halaman hasil M11–M14, simulasi cleansing dan klasterisasi, serta **API v1** (`docs/api/v1/`, dokumentasi [`API.md`](API.md)). |
 
 Pemisahan ini sesuai kontribusi proposal: mesin analitik (notebook + API) terpisah dari aplikasi penyaji. Situs riset bisa dipasang sebagai PWA dan semua angkanya berasal dari hasil notebook lewat skrip ekspor.

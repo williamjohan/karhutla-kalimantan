@@ -1,6 +1,6 @@
 /* Service worker PWA: aplikasi tetap bisa dibuka tanpa internet setelah kunjungan pertama.
    VERSI diperbarui otomatis oleh tools/set_versi.py setiap rilis. */
-const VERSI = '202612041122';
+const VERSI = '202612041142';
 const CACHE = 'karhutla-' + VERSI;
 const INTI = [
   './', './index.html', './manifest.webmanifest',

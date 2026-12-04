@@ -1,3 +1,4 @@
+const APLIKASI = 'https://karhutla-app-livid.vercel.app/';
 /* Aplikasi progress Kelompok 2 · Karhutla Kalimantan
    Data riset dibuat oleh tools/ekspor_web.py; data produk dibaca dari API (tools/ekspor_api.py). */
 
@@ -29,7 +30,7 @@ const TAHAP = [
     isi: 'Klaster stabil (ARI bootstrap 0,990). Model dari data 2024 menangkap 56,7% titik 2025 pada 44,6% luas (lift 1,27). Untuk urutan prioritas, jumlah titik tahun lalu lebih baik (65,1%), sehingga aplikasi memakai keduanya.',
     artefak: ['Uji stabilitas seed dan bootstrap (ARI, Jaccard)', 'Validasi temporal 2024 → 2025 (padanan training–testing)', 'Perbandingan dengan baseline dan analisis kesalahan', 'Laporan evaluasi'],
     file: '06_evaluasi/05_evaluation.ipynb' },
-  { m: 'M15', judul: 'Integrasi dan prototype', status: 'berikut', link: 'https://williamjohan.github.io/karhutla-app/',
+  { m: 'M15', judul: 'Integrasi dan prototype', status: 'berikut', link: APLIKASI,
     isi: 'Hasil analitik disajikan sebagai API JSON read-only, lalu dibaca aplikasi Bara (Next.js, PWA) di repo terpisah: peta zona risiko, insight dan rekomendasi, serta cek titik FIRMS terbaru.',
     artefak: ['API v1 + dokumentasi (repo ini)', 'Aplikasi Bara (repo karhutla-app)', 'Draf laporan akhir dan slide UAS'] },
 ];
@@ -311,6 +312,8 @@ async function tampilM14() {
 }
 
 /* ---------------- Navigasi ---------------- */
+// Ruang produk (peta, insight, cek) sudah pindah ke aplikasi Bara; tautan lama diteruskan ke sana.
+const PINDAH = { peta: '', insight: 'insight/', cek: 'cek/' };
 const RUTE = {
   peta:       { sec: 'tab-peta', ruang: 'peta', tampil: () => tampilPetaRisiko() },
   insight:    { sec: 'tab-insight', ruang: 'insight', tampil: () => tampilInsight() },
@@ -325,6 +328,7 @@ const RUTE = {
   api:        { sec: 'tab-api', ruang: 'riset', tampil: () => tampilApi() },
 };
 function buka(tab) {
+  if (tab in PINDAH) { location.replace(APLIKASI + PINDAH[tab]); return; }
   if (!RUTE[tab]) tab = 'progress';
   const R = RUTE[tab];
   document.querySelectorAll('.tab').forEach(s => s.classList.toggle('aktif', s.id === R.sec));
