@@ -6,6 +6,8 @@ Fahrizal · Muhtar · William Johan Pakpahan · S1 Sistem Informasi, Universitas
 
 ## Status: Minggu ke-13 (Model Building)
 
+Rencana M14–M15 dan lingkup MVP aplikasi web: lihat [`MVP_APLIKASI.md`](MVP_APLIKASI.md).
+
 | Artefak wajib | Lokasi |
 |---|---|
 | 1. Raw data (file asli, sumber, periode, tanggal akses, ketentuan penggunaan) | `01_raw_data/` dan `01_raw_data/README_RAW_DATA.md` |
